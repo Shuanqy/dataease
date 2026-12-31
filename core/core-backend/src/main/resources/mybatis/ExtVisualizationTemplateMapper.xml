@@ -36,7 +36,7 @@
         vt
         .
         id
-        , vt.`name`, vt.pid, vt.`level`,vt.`dv_type`, vt.node_type, vt.create_by, vt.create_time, vt.template_type, vt.snapshot
+        , vt.name, vt.pid, vt.level,vt.dv_type, vt.node_type, vt.create_by, vt.create_time, vt.template_type, vt.snapshot
     </sql>
     <sql id="Blob_Column_List">
         ,vt.template_style, vt.template_data, vt.dynamic_data
@@ -44,10 +44,10 @@
 
     <select id="findBaseTemplateList" resultMap="BaseResultMapCollectionDTO">
         SELECT vt.id,
-               vt.`name`,
+               vt.name,
                vt.pid,
-               vt.`level`,
-               vt.`dv_type`,
+               vt."level",
+               vt.dv_type,
                vt.node_type,
                vt.create_by,
                vt.create_time,
@@ -55,7 +55,7 @@
                vt.SNAPSHOT,
                vt.use_count,
                vtcm.category_id,
-               cor.time as 'recent_use_time'
+               cor.time as recent_use_time
         FROM visualization_template vt
                  LEFT JOIN visualization_template_category_map vtcm ON vt.id = vtcm.template_id
                  left JOIN core_opt_recent cor on cor.resource_type = 6 and vt.id = cor.resource_name
@@ -64,11 +64,11 @@
 
     <select id="findCategories" resultMap="BaseResultMapDTO">
         SELECT id,
-               `name`,
-               `name` as lable,
+               name,
+               name as lable,
                pid,
-               `level`,
-               `dv_type`,
+               "level",
+               dv_type,
                node_type,
                create_by,
                create_time,
@@ -140,15 +140,15 @@
     </select>
 
     <delete id="deleteCategoryMapByTemplate">
-        delete from visualization_template_category_map tcm
+        delete from visualization_template_category_map
         <where>
             <if test="templateName">
-                tcm.template_id in (
+                template_id in (
                 select id from visualization_template vt where vt.name = #{templateName})
             </if>
 
             <if test="templateId">
-                and tcm.template_id = #{templateId}
+                and template_id = #{templateId}
             </if>
         </where>
     </delete>

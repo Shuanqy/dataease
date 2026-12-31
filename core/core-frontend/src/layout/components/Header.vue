@@ -6,20 +6,20 @@ import { formatRoute } from '@/router/establish'
 import HeaderMenuItem from './HeaderMenuItem.vue'
 import { useEmitt } from '@/hooks/web/useEmitt'
 import { Icon } from '@/components/icon-custom'
-import { ElHeader, ElMenu } from 'element-plus-secondary'
+// import { ElHeader, ElMenu } from 'element-plus-secondary'
 import SystemCfg from './SystemCfg.vue'
 import ToolboxCfg from './ToolboxCfg.vue'
 import { useRouter, useRoute } from 'vue-router'
-import TopDoc from '@/layout/components/TopDoc.vue'
+// import TopDoc from '@/layout/components/TopDoc.vue'
 import AccountOperator from '@/layout/components/AccountOperator.vue'
 import { isDesktop } from '@/utils/ModelUtil'
-import { XpackComponent } from '@/components/plugin'
+// import { XpackComponent } from '@/components/plugin'
 import { useAppearanceStoreWithOut } from '@/store/modules/appearance'
-import AiComponent from '@/layout/components/AiComponent.vue'
+// import AiComponent from '@/layout/components/AiComponent.vue'
 import { findBaseParams } from '@/api/aiComponent'
 import ExportExcel from '@/views/visualized/data/dataset/ExportExcel.vue'
-import AiTips from '@/layout/components/AiTips.vue'
-import Copilot from '@/layout/components/Copilot.vue'
+// import AiTips from '@/layout/components/AiTips.vue'
+// import Copilot from '@/layout/components/Copilot.vue'
 
 const appearanceStore = useAppearanceStoreWithOut()
 const { push } = useRouter()
@@ -145,19 +145,19 @@ onMounted(() => {
       <HeaderMenuItem v-for="menu in routers" :key="menu.path" :menu="menu"></HeaderMenuItem>
     </el-menu>
     <div class="operate-setting" v-if="!desktop">
-      <XpackComponent jsname="c3dpdGNoZXI=" />
-      <el-icon style="margin: 0 10px" class="ai-icon copilot-icon" v-if="!showOverlayCopilot">
+      <!-- <XpackComponent jsname="c3dpdGNoZXI=" /> -->
+      <!-- <el-icon style="margin: 0 10px" class="ai-icon copilot-icon" v-if="!showOverlayCopilot">
         <Icon name="copilot" @click="handleCopilotClick" />
       </el-icon>
-      <Copilot @confirm="copilotConfirm" v-if="showOverlayCopilot" class="copilot-icon-tips" />
+      <Copilot @confirm="copilotConfirm" v-if="showOverlayCopilot" class="copilot-icon-tips" /> -->
 
-      <el-icon
+      <!-- <el-icon
         style="margin: 0 10px"
         class="ai-icon"
         v-if="aiBaseUrl && !showOverlay && appearanceStore.getShowAi"
       >
         <Icon name="dv-ai" @click="handleAiClick" />
-      </el-icon>
+      </el-icon> -->
       <el-tooltip effect="dark" content="数据导出中心" placement="bottom">
         <el-icon
           class="preview-download_icon"
@@ -167,21 +167,21 @@ onMounted(() => {
         </el-icon>
       </el-tooltip>
 
-      <ai-tips
+      <!-- <ai-tips
         @confirm="aiTipsConfirm"
         v-if="showOverlay && appearanceStore.getShowAi"
         class="ai-icon-tips"
-      />
+      /> -->
       <ToolboxCfg v-if="showToolbox" />
-      <TopDoc v-if="appearanceStore.getShowDoc" />
+      <!-- <TopDoc v-if="appearanceStore.getShowDoc" /> -->
       <SystemCfg v-if="showSystem" />
       <AccountOperator />
-      <ai-component
+      <!-- <ai-component
         v-if="aiBaseUrl && appearanceStore.getShowAi"
         :base-url="aiBaseUrl"
-      ></ai-component>
-      <div v-if="showOverlay && appearanceStore.getShowAi" class="overlay"></div>
-      <div v-if="showOverlayCopilot" class="overlay"></div>
+      ></ai-component> -->
+      <!-- <div v-if="showOverlay && appearanceStore.getShowAi" class="overlay"></div> -->
+      <!-- <div v-if="showOverlayCopilot" class="overlay"></div> -->
     </div>
   </el-header>
   <ExportExcel ref="ExportExcelRef"></ExportExcel>

@@ -1,18 +1,27 @@
+#spring:
+#  datasource:
+#    url: jdbc:mysql://10.18.101.82:3306/dbct_dataease?autoReconnect=false&useUnicode=true&characterEncoding=UTF-8&characterSetResults=UTF-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+#    username: root
+#    password: gswwECO@2019com
+#    driver-class-name: com.kingbase8.Driver
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/dataease?autoReconnect=false&useUnicode=true&characterEncoding=UTF-8&characterSetResults=UTF-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: 123456
+    url: jdbc:kingbase8://10.135.130.83:54321/zdww?currentSchema=dbct_dataease
+    username: system
+    password: Dhcc123#@!
+#    url: jdbc:kingbase8://10.18.100.62:54321/dbct_system?currentSchema=dbct_dataease
+#    username: dbct_common_user
+#    password: eemp@V1.0#DBCT
+    driver-class-name: com.kingbase8.Driver
   messages:
-    basename: i18n/lic,i18n/core,i18n/permissions,i18n/xpack
+    basename: i18n/lic,i18n/core
   flyway:
-    enabled: true
+    enabled: false
     table: de_standalone_version
     validate-on-migrate: false
     locations: classpath:db/migration
-    baseline-on-migrate: true
-    out-of-order: true
-
+    baseline-on-migrate: false
+    out-of-order: false
 mybatis-plus:
   mapper-locations: classpath:mybatis/*.xml
 

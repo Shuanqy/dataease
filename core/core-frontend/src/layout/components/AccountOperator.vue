@@ -4,7 +4,7 @@ import { Icon } from '@/components/icon-custom'
 import { useUserStoreWithOut } from '@/store/modules/user'
 import { logoutApi } from '@/api/login'
 import { logoutHandler } from '@/utils/logout'
-import { XpackComponent } from '@/components/plugin'
+// import { XpackComponent } from '@/components/plugin'
 import { useI18n } from '@/hooks/web/useI18n'
 import { useEmitt } from '@/hooks/web/useEmitt'
 import AboutPage from '@/views/about/index.vue'
@@ -32,8 +32,19 @@ if (!appearanceStore.getShowAbout) {
 const inPlatformClient = computed(() => !!wsCache.get('de-platform-client'))
 
 const logout = async () => {
-  await logoutApi()
-  logoutHandler()
+  debugger
+  // await logoutApi()
+  // logoutHandler()
+  // add  lxl
+//关闭页面
+  if (navigator.userAgent.indexOf('Firefox') != -1 || navigator.userAgent.indexOf('Chrome') != -1) {
+    window.location.href = 'about:blank'
+    window.close()
+  } else {
+    window.opener = null
+    window.open('', '_self')
+    window.close()
+  }
 }
 
 const linkLoaded = items => {
@@ -42,6 +53,7 @@ const linkLoaded = items => {
 }
 const xpackLinkLoaded = items => {
   let len = linkList.value.length
+  debugger
   while (len--) {
     if (linkList.value[len]?.id === 2 && linkList.value[len]?.link === '/modify-pwd/index') {
       linkList.value.splice(len, 1)
@@ -96,10 +108,10 @@ const openPopover = () => {
 
 if (uid.value === '1') {
   linkLoaded([{ id: 4, link: '/sys-setting/parameter', label: t('commons.system_setting') }])
-  const desktop = wsCache.get('app.desktop')
-  if (!desktop) {
-    linkLoaded([{ id: 2, link: '/modify-pwd/index', label: t('user.change_password') }])
-  }
+  // const desktop = wsCache.get('app.desktop')
+  // if (!desktop) {
+  //   linkLoaded([{ id: 2, link: '/modify-pwd/index', label: t('user.change_password') }])
+  // }
 }
 </script>
 
@@ -175,7 +187,7 @@ if (uid.value === '1') {
   </el-popover>
 
   <AboutPage />
-  <XpackComponent jsname="dWNlbnRlci1oYW5kbGVy" @loaded="xpackLinkLoaded" />
+  <!-- <XpackComponent jsname="dWNlbnRlci1oYW5kbGVy" @loaded="xpackLinkLoaded" /> -->
 </template>
 
 <style lang="less">

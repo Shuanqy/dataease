@@ -8,13 +8,40 @@ export const commonStyle = {
   opacity: 1
 }
 
+// 轮询设置
+export const BASE_CAROUSEL = {
+  enable: false,
+  time: 10
+}
+
 export const BASE_EVENTS = {
   checked: false,
-  type: 'displayChange', // openHidden  jump
+  showTips: false,
+  type: 'jump', // openHidden  jump
+  typeList: [
+    { key: 'jump', label: '跳转' },
+    { key: 'download', label: '下载' },
+    { key: 'share', label: '分享' },
+    { key: 'showHidden', label: '弹框区域' },
+    { key: 'refreshDataV', label: '刷新' },
+    { key: 'refreshView', label: '刷新图表' }
+  ],
   jump: {
-    value: null
+    value: 'https://'
   },
-  displayChange: {
+  download: {
+    value: true
+  },
+  share: {
+    value: true
+  },
+  showHidden: {
+    value: true
+  },
+  refreshDataV: {
+    value: true
+  },
+  refreshView: {
     value: true, // 事件当前值 false
     target: 'all'
   }
@@ -134,6 +161,13 @@ export const ACTION_SELECTION = {
   linkageActive: 'custom'
 }
 
+export const MULTI_DIMENSIONAL = {
+  enable: false,
+  x: 0,
+  y: 0,
+  z: 0
+}
+
 export const COMMON_COMPONENT_BACKGROUND_BASE = {
   backgroundColorSelect: true,
   backgroundImageEnable: false,
@@ -172,6 +206,8 @@ export const commonAttr = {
   animations: [],
   canvasId: 'canvas-main',
   events: BASE_EVENTS,
+  carousel: BASE_CAROUSEL,
+  multiDimensional: MULTI_DIMENSIONAL, // 3d 设置
   groupStyle: {}, // 当一个组件成为 Group 的子组件时使用
   isLock: false, // 是否锁定组件
   maintainRadio: false, // 布局时保持宽高比例

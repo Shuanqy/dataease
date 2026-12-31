@@ -191,10 +191,10 @@ public class XpackShareManage {
     }
 
     public XpackShareProxyVO proxyInfo(XpackShareProxyRequest request) {
-        boolean inIframeError = request.isInIframe() && !LicenseUtil.licenseValid();
-        if (inIframeError) {
-            return new XpackShareProxyVO();
-        }
+//        boolean inIframeError = request.isInIframe() && !LicenseUtil.licenseValid();
+//        if (inIframeError) {
+//            return new XpackShareProxyVO();
+//        }
         QueryWrapper<XpackShare> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("uuid", request.getUuid());
         XpackShare xpackShare = xpackShareMapper.selectOne(queryWrapper);
@@ -206,7 +206,7 @@ public class XpackShareManage {
         Integer type = xpackShare.getType();
         String typeText = (ObjectUtils.isNotEmpty(type) && type == 1) ? "dashboard" : "dataV";
         TicketValidVO validVO = shareTicketManage.validateTicket(request.getTicket(), xpackShare);
-        return new XpackShareProxyVO(xpackShare.getResourceId(), xpackShare.getCreator(), linkExp(xpackShare), pwdValid(xpackShare, request.getCiphertext()), typeText, inIframeError, validVO);
+        return new XpackShareProxyVO(xpackShare.getResourceId(), xpackShare.getCreator(), linkExp(xpackShare), pwdValid(xpackShare, request.getCiphertext()), typeText, false, validVO);
     }
 
     private boolean linkExp(XpackShare xpackShare) {

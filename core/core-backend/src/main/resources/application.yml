@@ -18,9 +18,12 @@ spring:
       config: classpath:ehcache/ehcache.xml
   data:
     redis:
-      host: 127.0.0.1
+      host: 10.135.130.136
       port: 6379
-      password: 123456
+      password: stt_recf02282025b
+#      host: 10.18.100.38
+#      port: 6379
+#      password: Zdww@sthj#V1.0
       database: 0
   jackson:
     parser:
@@ -55,10 +58,12 @@ dataease:
 # springdoc-openapi项目配置
 springdoc:
   swagger-ui:
+    enabled: false
     path: /swagger-ui.html
     tags-sorter: alpha
     #operations-sorter: alpha
   api-docs:
+    enabled: false
     path: /v3/api-docs
 # knife4j的增强配置，不需要增强可以不配
 knife4j:

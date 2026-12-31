@@ -3,6 +3,24 @@ const { t } = useI18n()
 
 export const dsTypes = [
   {
+    type: 'dm',
+    name: 'DM',
+    catalog: 'OLTP',
+    extraParams: ''
+  },
+  {
+    type: 'kingbase',
+    name: 'kingBaseES',
+    catalog: 'OLTP',
+    extraParams: ''
+  },
+  {
+    type: 'kingbaseMPP',
+    name: 'kingbaseMPP',
+    catalog: 'OLTP',
+    extraParams: ''
+  },
+  {
     type: 'db2',
     name: 'Db2',
     catalog: 'OLTP',

@@ -15,7 +15,7 @@ import { storeToRefs } from 'pinia'
 import { addQueryCriteriaConfig } from './options'
 import { getCustomTime } from './time-format'
 import { dvMainStoreWithOut } from '@/store/modules/data-visualization/dvMain'
-import { getThisStart, getLastStart, getAround } from './time-format-dayjs'
+import { getThisStart, getLastStart, getAround, getCustomRange } from './time-format-dayjs'
 import { snapshotStoreWithOut } from '@/store/modules/data-visualization/snapshot'
 import { useI18n } from '@/hooks/web/useI18n'
 import { fieldType } from '@/utils/attr'
@@ -576,16 +576,21 @@ const isInRange = (ele, startWindowTime, timeStamp) => {
   if (intervalType === 'timeInterval') {
     const startTime =
       regularOrTrends === 'fixed'
-        ? regularOrTrendsValue[0]
+        ? new Date(
+            dayjs(new Date(regularOrTrendsValue[0])).startOf(noTime).format('YYYY/MM/DD HH:mm:ss')
+          )
         : getAround(relativeToCurrentType, around === 'f' ? 'subtract' : 'add', timeNum)
     const endTime =
       regularOrTrends === 'fixed'
-        ? regularOrTrendsValue[1]
+        ? new Date(
+            dayjs(new Date(regularOrTrendsValue[1])).endOf(noTime).format('YYYY/MM/DD HH:mm:ss')
+          )
         : getAround(
             relativeToCurrentTypeRange,
             aroundRange === 'f' ? 'subtract' : 'add',
             timeNumRange
           )
+
     return (
       startWindowTime < +new Date(startTime) - 1000 ||
       timeStamp > +new Date(endTime) ||
@@ -725,6 +730,7 @@ const validate = () => {
         timeNum,
         relativeToCurrentType,
         around,
+        relativeToCurrentRange,
         timeGranularityMultiple,
         arbitraryTime,
         timeGranularity,
@@ -735,7 +741,7 @@ const validate = () => {
         timeType
       } = ele
 
-      const startTime =
+      let startTime =
         timeType === 'dynamic'
           ? getCustomTime(
               timeNum,
@@ -747,7 +753,7 @@ const validate = () => {
               'start-config'
             )
           : new Date(ele.defaultValue[0])
-      const endTime =
+      let endTime =
         timeType === 'dynamic'
           ? getCustomTime(
               timeNumRange,
@@ -759,6 +765,9 @@ const validate = () => {
               'end-config'
             )
           : new Date(ele.defaultValue[1])
+      if (!!relativeToCurrentRange && relativeToCurrentRange !== 'custom') {
+        ;[startTime, endTime] = getCustomRange(relativeToCurrentRange)
+      }
       if (+startTime > +endTime) {
         ElMessage.error('结束时间必须大于开始时间!')
         return true
@@ -996,6 +1005,7 @@ const parameterCompletion = () => {
     parametersEnd: null,
     relativeToCurrent: 'custom',
     timeNum: 0,
+    relativeToCurrentRange: 'custom',
     relativeToCurrentType: 'year',
     around: 'f',
     arbitraryTime: new Date(),
@@ -1027,6 +1037,10 @@ const parameterCompletion = () => {
   Object.entries(attributes).forEach(([key, val]) => {
     !curComponent.value[key] && (curComponent.value[key] = val)
   })
+
+  if (!curComponent.value.timeRange.relativeToCurrentRange) {
+    curComponent.value.timeRange.relativeToCurrentRange = 'custom'
+  }
 }
 
 const handleCondition = item => {
@@ -1209,6 +1223,85 @@ const relativeToCurrentList = computed(() => {
   ]
 })
 
+const relativeToCurrentListRange = computed(() => {
+  let list = []
+  if (!curComponent.value) return list
+  switch (curComponent.value.timeGranularityMultiple) {
+    case 'yearrange':
+      list = [
+        {
+          label: '今年',
+          value: 'thisYear'
+        },
+        {
+          label: '去年',
+          value: 'lastYear'
+        }
+      ]
+      break
+    case 'monthrange':
+      list = [
+        {
+          label: '本月',
+          value: 'thisMonth'
+        },
+        {
+          label: '上月',
+          value: 'lastMonth'
+        },
+        {
+          label: '最近 3 个 月',
+          value: 'LastThreeMonths'
+        },
+        {
+          label: '最近 6 个 月',
+          value: 'LastSixMonths'
+        },
+        {
+          label: '最近 12 个 月',
+          value: 'LastTwelveMonths'
+        }
+      ]
+      break
+    case 'daterange':
+    case 'datetimerange':
+      list = [
+        {
+          label: '今天',
+          value: 'today'
+        },
+        {
+          label: '昨天',
+          value: 'yesterday'
+        },
+        {
+          label: '最近 3 天',
+          value: 'LastThreeDays'
+        },
+        {
+          label: '月初至今',
+          value: 'monthBeginning'
+        },
+        {
+          label: '年初至今',
+          value: 'yearBeginning'
+        }
+      ]
+      break
+
+    default:
+      break
+  }
+
+  return [
+    ...list,
+    {
+      label: '自定义',
+      value: 'custom'
+    }
+  ]
+})
+
 const timeGranularityChange = (val: string) => {
   if (
     ['year', 'month', 'date', 'datetime'].indexOf(val) <
@@ -1236,6 +1329,10 @@ const timeGranularityMultipleChange = (val: string) => {
     curComponent.value.relativeToCurrentTypeRange = 'year'
   }
 
+  if (curComponent.value.relativeToCurrentRange !== 'custom') {
+    curComponent.value.relativeToCurrentRange = relativeToCurrentListRange.value[0]?.value
+  }
+
   curComponent.value.timeRange = {
     intervalType: 'none',
     dynamicWindow: false,
@@ -1243,6 +1340,7 @@ const timeGranularityMultipleChange = (val: string) => {
     regularOrTrends: 'fixed',
     regularOrTrendsValue: '',
     relativeToCurrent: 'custom',
+    relativeToCurrentRange: 'custom',
     timeNum: 0,
     relativeToCurrentType: 'year',
     around: 'f',

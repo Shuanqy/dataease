@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "NODE_OPTIONS=--max_old_space_size=4096 vite --mode dev --host 0.0.0.0",
-    "build:flush": "cd ./flushbonading && rimraf ./demo.html && npm i && node ./index.js",
+    "npm": "cd ./flushbonading && rimraf ./demo.html && npm i && node ./index.js",
     "ts:check": "vue-tsc --noEmit",
     "build:base": "NODE_OPTIONS=--max_old_space_size=4096 vite build --mode base && npm run build:flush",
     "build:distributed": "NODE_OPTIONS=--max_old_space_size=4096 vite build --mode distributed && npm run build:flush",
@@ -63,6 +63,7 @@
     "vue3-ace-editor": "^2.2.2",
     "vuedraggable": "^4.1.0",
     "web-storage-cache": "^1.1.1",
+    "win-node-env": "^0.6.1",
     "xss": "^1.0.14"
   },
   "devDependencies": {

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { propTypes } from '@/utils/propTypes'
 
 import _401 from '@/assets/svg/401.svg'
+import calculate from '@/assets/svg/calculate.svg'
 import _403 from '@/assets/svg/403.svg'
 import APIDs from '@/assets/svg/API-ds.svg'
 import Apache_Hive from '@/assets/svg/Apache Hive.svg'
@@ -218,6 +219,8 @@ import editIn from '@/assets/svg/edit-in.svg'
 import edit from '@/assets/svg/edit.svg'
 import emailTask from '@/assets/svg/email-task.svg'
 import embedded from '@/assets/svg/embedded.svg'
+import association from '@/assets/svg/association.svg'
+import threshold from '@/assets/svg/threshold.svg'
 import example from '@/assets/svg/example.svg'
 import exclamationmark from '@/assets/svg/exclamationmark.svg'
 import exclamationmark2 from '@/assets/svg/exclamationmark2.svg'
@@ -661,6 +664,11 @@ import wizard_quick_start from '@/assets/svg/wizard_quick_start.svg'
 import wordCloudDark from '@/assets/svg/word-cloud-dark.svg'
 import wordCloudOrigin from '@/assets/svg/word-cloud-origin.svg'
 import wordCloud from '@/assets/svg/word-cloud.svg'
+import icon_multi_line_outlined from '@/assets/svg/icon_multi-line_outlined.svg'
+import icon_radio_outlined from '@/assets/svg/icon_radio_outlined.svg'
+import icon_single_line_outlined from '@/assets/svg/icon_single-line_outlined.svg'
+import icon_todo_outlined from '@/assets/svg/icon_todo_outlined.svg'
+import icon_file_doc_colorful from '@/assets/svg/icon_file-doc_colorful.svg'
 const iconMap = {
   '401': _401,
   '403': _403,
@@ -668,11 +676,14 @@ const iconMap = {
   'Apache Hive': Apache_Hive,
   Checkbox: Checkbox,
   DM: DM,
+  'dm-ds': DM,
   DataEase: DataEase,
   Elasticsearch: Elasticsearch,
   'Excel-ds': ExcelDs,
   Frame: Frame,
   KingBase: KingBase,
+  'kingbase-ds': KingBase,
+  'kingbaseMPP-ds': KingBase,
   Kylin: Kylin,
   Maxcompute: Maxcompute,
   PDF: PDF,
@@ -878,6 +889,8 @@ const iconMap = {
   edit: edit,
   'email-task': emailTask,
   embedded: embedded,
+  association: association,
+  threshold: threshold,
   example: example,
   exclamationmark: exclamationmark,
   exclamationmark2: exclamationmark2,
@@ -1062,6 +1075,10 @@ const iconMap = {
   'icon_right-association': icon_rightAssociation,
   icon_right_outlined: icon_right_outlined,
   icon_scroll_filled: icon_scroll_filled,
+  icon_radio_outlined: icon_radio_outlined,
+  icon_todo_outlined: icon_todo_outlined,
+  'icon_single-line_outlined': icon_single_line_outlined,
+  'icon_multi-line_outlined': icon_multi_line_outlined,
   'icon_search-outline_outlined': icon_searchOutline_outlined,
   icon_search: icon_search,
   'icon_share-label_filled': icon_shareLabel_filled,
@@ -1320,7 +1337,9 @@ const iconMap = {
   wizard_quick_start: wizard_quick_start,
   'word-cloud-dark': wordCloudDark,
   'word-cloud-origin': wordCloudOrigin,
-  'word-cloud': wordCloud
+  'word-cloud': wordCloud,
+  calculate,
+  'icon_file-doc_colorful': icon_file_doc_colorful
 }
 
 const props = defineProps({

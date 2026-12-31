@@ -1,26 +1,29 @@
 <script setup lang="ts">
-import { computed, toRefs } from 'vue'
-import { ElFormItem } from 'element-plus-secondary'
+import { toRefs } from 'vue'
+import { ElFormItem, ElIcon } from 'element-plus-secondary'
 import { snapshotStoreWithOut } from '@/store/modules/data-visualization/snapshot'
+import Icon from '../../components/icon-custom/src/Icon.vue'
 
 const snapshotStore = snapshotStoreWithOut()
 
 const props = withDefaults(
   defineProps<{
     themes?: EditorTheme
-    element: any
+    eventsInfo: any
   }>(),
   {
     themes: 'dark'
   }
 )
-const { themes, element } = toRefs(props)
+const { themes, eventsInfo } = toRefs(props)
 
-const eventsInfo = computed(() => {
-  return element.value.events
-})
+const curSupportEvents = ['jump', 'showHidden', 'refreshDataV']
 
 const onEventChange = () => {
+  snapshotStore.recordSnapshotCache('renderChart')
+}
+
+const onJumpValueChange = () => {
   snapshotStore.recordSnapshotCache('renderChart')
 }
 </script>
@@ -36,17 +39,50 @@ const onEventChange = () => {
           @change="onEventChange"
           >开启事件绑定</el-checkbox
         >
+        <el-tooltip class="item" :effect="themes" placement="top">
+          <template #content>
+            <div>事件绑定需退出编辑模式后生效,富文本开启绑定事件则内部点击事件失效</div>
+          </template>
+          <el-icon class="hint-icon" :class="{ 'hint-icon--dark': themes === 'dark' }">
+            <Icon name="icon_info_outlined" />
+          </el-icon>
+        </el-tooltip>
       </el-form-item>
 
       <el-form-item class="form-item" :class="'form-item-' + themes" style="margin-bottom: 8px">
-        <el-radio-group
-          :effect="themes"
+        <el-select
           v-model="eventsInfo.type"
-          class="radio-span"
+          :disabled="!eventsInfo.checked"
+          :effect="themes"
           @change="onEventChange"
+          size="small"
         >
-          <el-radio label="displayChange" :effect="themes"> 开启弹框区 </el-radio>
-        </el-radio-group>
+          <el-option
+            v-for="typeInfo in eventsInfo.typeList"
+            v-show="curSupportEvents.includes(typeInfo.key)"
+            size="small"
+            :effect="themes"
+            :key="typeInfo.key"
+            :label="typeInfo.label"
+            :value="typeInfo.key"
+          />
+        </el-select>
+      </el-form-item>
+
+      <el-form-item
+        v-if="eventsInfo.type === 'jump'"
+        class="form-item"
+        :class="'form-item-' + themes"
+        style="margin-bottom: 8px"
+      >
+        <el-input
+          v-model="eventsInfo.jump.value"
+          :effect="themes"
+          :disabled="!eventsInfo.checked"
+          clearable
+          :placeholder="'请输入跳转地址'"
+          @change="onJumpValueChange"
+        />
       </el-form-item>
     </el-form>
   </el-row>

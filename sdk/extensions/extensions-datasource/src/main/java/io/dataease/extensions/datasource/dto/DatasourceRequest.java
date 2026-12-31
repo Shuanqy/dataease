@@ -4,6 +4,7 @@ import lombok.Data;
 import org.springframework.util.StringUtils;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -15,6 +16,7 @@ public class DatasourceRequest implements Serializable {
     protected String query;
     protected String table;
     protected DatasourceDTO datasource;
+    private Integer dsVersion;
     private Integer pageSize;
     private Integer page;
     private Integer realSize;
@@ -23,6 +25,7 @@ public class DatasourceRequest implements Serializable {
     private boolean previewData = false;
     private boolean totalPageFlag;
     private Map<Long, DatasourceSchemaDTO> dsList;
+    private List<TableFieldWithValue> tableFieldWithValues;
 
     public DatasourceRequest() {
     }

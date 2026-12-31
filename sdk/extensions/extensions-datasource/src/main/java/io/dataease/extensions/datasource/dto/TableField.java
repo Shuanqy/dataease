@@ -15,11 +15,13 @@ public class TableField {
     private int scale;
     private boolean checked = false;
     private String fieldType;
-    private int deType;
-    private int deExtractType;
+    private Integer deType;
+    private Integer deExtractType;
     private int extField;
     private String jsonPath;
+    private boolean primary;
     List<Object> value;
 
+    private int inCount;
 
 }

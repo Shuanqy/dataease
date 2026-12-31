@@ -92,6 +92,15 @@ public abstract class Provider {
      */
     public abstract void hidePW(DatasourceDTO datasourceDTO);
 
+    public void exec(DatasourceRequest datasourceRequest) {
+
+    }
+
+    public int executeUpdate(DatasourceRequest datasourceRequest) {
+        return 0;
+    }
+
+
     @Getter
     private static final Map<Long, Integer> lPorts = new HashMap<>();
     @Getter
@@ -112,7 +121,7 @@ public abstract class Provider {
     }
 
     public String rebuildSQL(String sql, SQLMeta sqlMeta, boolean crossDs, Map<Long, DatasourceSchemaDTO> dsMap) {
-        logger.info("calcite sql: " + sql);
+        logger.debug("calcite sql: " + sql);
         if (crossDs) {
             return sql;
         }
@@ -192,12 +201,15 @@ public abstract class Provider {
                 sqlDialect = MssqlSqlDialect.DEFAULT;
                 break;
             case oracle:
+            case dm:
                 sqlDialect = OracleSqlDialect.DEFAULT;
                 break;
             case db2:
                 sqlDialect = Db2SqlDialect.DEFAULT;
                 break;
             case pg:
+            case kingbaseMPP:
+            case kingbase:
                 sqlDialect = PostgresqlSqlDialect.DEFAULT;
                 break;
             case redshift:

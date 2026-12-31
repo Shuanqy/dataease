@@ -1,5 +1,6 @@
 package io.dataease.dataset.dao.auto.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 
@@ -34,6 +35,7 @@ public class CoreDatasetGroup implements Serializable {
     /**
      * 当前分组处于第几级
      */
+    @TableField("\"level\"")
     private Integer level;
 
     /**

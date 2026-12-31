@@ -113,8 +113,8 @@ onBeforeMount(async () => {
     }
   )
 })
-const userViewEnlargeOpen = () => {
-  userViewEnlargeRef.value.dialogInit(state.canvasStylePreview, viewInfo.value, config.value)
+const userViewEnlargeOpen = opt => {
+  userViewEnlargeRef.value.dialogInit(state.canvasStylePreview, viewInfo.value, config.value, opt)
 }
 
 const onPointClick = param => {

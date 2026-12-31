@@ -107,7 +107,8 @@ const state = reactive({
   data: null,
   viewDataInfo: null,
   totalItems: 0,
-  firstRender: true
+  firstRender: true,
+  previewFirstRender: true
 })
 const dataRowSelect = ref({})
 const dataRowNameSelect = ref({})
@@ -391,6 +392,19 @@ const calcData = (view: Chart, callback) => {
         })
         callback?.()
       })
+  } else if (!view.tableId) {
+    state.data = []
+    state.viewDataInfo = {}
+    state.totalItems = 0
+    const curViewInfo = canvasViewInfo.value[element.value.id]
+    curViewInfo['curFields'] = []
+    dvMainStore.setViewDataDetails(element.value.id, state.data)
+    initReady.value = true
+    initCurFields(curViewInfo)
+    callback?.()
+    nextTick(() => {
+      initReady.value = true
+    })
   } else {
     nextTick(() => {
       initReady.value = true
@@ -465,15 +479,13 @@ const initCurFields = chartDetails => {
 
 // 初始化此处不必刷新
 const renderChart = viewInfo => {
-  if (!state.firstRender) {
-    calcData(viewInfo)
-  } else {
-    state.firstRender = false
-  }
+  //do renderView
+  initCurFieldsChange()
+  eventBus.emit('initCurFields-' + element.value.id)
 }
 
 const conditionAdaptor = (chart: Chart) => {
-  if (!chart) {
+  if (!chart || !chart.senior) {
     return
   }
   const { threshold } = parseJson(chart.senior)

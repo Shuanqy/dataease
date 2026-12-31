@@ -1,5 +1,6 @@
 package io.dataease.template.dao.auto.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 
@@ -34,6 +35,7 @@ public class VisualizationTemplateCategory implements Serializable {
     /**
      * 层级
      */
+    @TableField("\"level\"")
     private Integer level;
 
     /**

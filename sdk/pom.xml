@@ -18,5 +18,17 @@
         <module>distributed</module>
         <module>extensions</module>
     </modules>
-
+    <!--jar包发布地址-->
+    <distributionManagement>
+        <repository>
+            <id>gsww-release</id>
+            <name>gsww-maven-releases</name>
+            <url>http://10.18.101.56:8081/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>gsww-snapshots</id>
+            <name>gsww-maven-snapshots</name>
+            <url>http://10.18.101.56:8081/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
 </project>

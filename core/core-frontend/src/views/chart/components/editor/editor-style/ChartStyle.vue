@@ -14,6 +14,7 @@ import { storeToRefs } from 'pinia'
 import CollapseSwitchItem from '@/components/collapse-switch-item/src/CollapseSwitchItem.vue'
 import { ElCollapse, ElCollapseItem } from 'element-plus-secondary'
 import BasicStyleSelector from '@/views/chart/components/editor/editor-style/components/BasicStyleSelector.vue'
+import DualBasicStyleSelector from '@/views/chart/components/editor/editor-style/components/DualBasicStyleSelector.vue'
 import ComponentPosition from '@/components/visualization/common/ComponentPosition.vue'
 import BackgroundOverallCommon from '@/components/visualization/component-background/BackgroundOverallCommon.vue'
 import TableHeaderSelector from '@/views/chart/components/editor/editor-style/components/table/TableHeaderSelector.vue'
@@ -25,6 +26,7 @@ import IndicatorNameSelector from '@/views/chart/components/editor/editor-style/
 import QuadrantSelector from '@/views/chart/components/editor/editor-style/components/QuadrantSelector.vue'
 import FlowMapLineSelector from '@/views/chart/components/editor/editor-style/components/FlowMapLineSelector.vue'
 import FlowMapPointSelector from '@/views/chart/components/editor/editor-style/components/FlowMapPointSelector.vue'
+import CommonEvent from '@/custom-component/common/CommonEvent.vue'
 
 const dvMainStore = dvMainStoreWithOut()
 const { dvInfo, batchOptStatus } = storeToRefs(dvMainStore)
@@ -38,6 +40,10 @@ const state = {
 
 const props = defineProps({
   commonBackgroundPop: {
+    type: Object,
+    required: false
+  },
+  eventInfo: {
     type: Object,
     required: false
   },
@@ -115,6 +121,10 @@ const indicatorNameRef = ref()
 
 const positionComponentShow = computed(() => {
   return !batchOptStatus.value && dvInfo.value.type !== 'dashboard'
+})
+
+const eventsShow = computed(() => {
+  return !batchOptStatus.value && chart.value.type.includes('rich-text') && props.eventInfo
 })
 
 const showProperties = (property: EditorProperty) => properties.value?.includes(property)
@@ -242,6 +252,20 @@ watch(
               @onMiscChange="onMiscChange"
             />
           </el-collapse-item>
+          <el-collapse-item
+            :effect="themes"
+            name="basicStyle"
+            :title="t('chart.basic_style')"
+            v-if="showProperties('dual-basic-style-selector')"
+          >
+            <DualBasicStyleSelector
+              :property-inner="propertyInnerAll['dual-basic-style-selector']"
+              :themes="themes"
+              :chart="chart"
+              @onBasicStyleChange="onBasicStyleChange"
+              @onMiscChange="onMiscChange"
+            />
+          </el-collapse-item>
           <collapse-switch-item
             :themes="themes"
             v-model="chart.customStyle.text.show"
@@ -289,6 +313,9 @@ watch(
               @onBackgroundChange="onBackgroundChange"
               component-position="component"
             />
+          </el-collapse-item>
+          <el-collapse-item :effect="themes" name="events" title="事件" v-if="eventsShow">
+            <common-event :themes="themes" :events-info="eventInfo"></common-event>
           </el-collapse-item>
           <el-collapse-item
             :effect="themes"

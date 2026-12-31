@@ -1,5 +1,7 @@
 package io.dataease.map.dao.auto.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
+
 import java.io.Serializable;
 
 /**
@@ -22,6 +24,8 @@ public class Area implements Serializable {
     /**
      * 区域级别，从高到低country,province,city,district,更细的待定
      */
+
+    @TableField("\"level\"")
     private String level;
 
     /**

@@ -8,7 +8,6 @@ import io.dataease.extensions.datasource.dto.DatasourceSchemaDTO;
 import io.dataease.extensions.datasource.model.SQLMeta;
 import io.dataease.extensions.datasource.provider.Provider;
 import io.dataease.extensions.view.dto.*;
-import lombok.Getter;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.stereotype.Component;
@@ -21,7 +20,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class StackAreaHandler extends YoyChartHandler {
-    @Getter
     private String type = "area-stack";
 
     @Override
@@ -102,7 +100,7 @@ public class StackAreaHandler extends YoyChartHandler {
                 req.setDsList(dsMap);
                 var assistSql = assistSQL(originSql, assistFields);
                 req.setQuery(assistSql);
-                logger.info("calcite assist sql: " + assistSql);
+                logger.debug("calcite assist sql: " + assistSql);
                 var assistData = (List<String[]>) provider.fetchResultField(req).get("data");
                 result.setAssistData(assistData);
                 result.setDynamicAssistFields(dynamicAssistFields);

@@ -36,7 +36,7 @@
 
     <select id="getViewLinkageGather" resultMap="LinkageGatherMap">
         SELECT
-        core_chart_view.`title` as targetViewName,
+        core_chart_view.title as targetViewName,
         core_chart_view.id as target_view_id,
         core_chart_view.type as target_view_type,
         core_chart_view.table_id,
@@ -61,7 +61,7 @@
        core_dataset_table_field.id,
        core_dataset_table_field.dataset_table_id,
        core_dataset_table_field.origin_name,
-       core_dataset_table_field.`name`,
+       core_dataset_table_field.name,
        core_dataset_table_field.de_type
     from core_dataset_table_field where dataset_group_id = #{table_id}
     </select>
@@ -71,7 +71,7 @@
        core_dataset_table_field.id,
        core_dataset_table_field.dataset_table_id,
        core_dataset_table_field.origin_name,
-       core_dataset_table_field.`name`,
+       core_dataset_table_field.name,
        core_dataset_table_field.de_type
         from core_dataset_table_field
 		left join core_chart_view on core_dataset_table_field.dataset_table_id= core_chart_view.table_id

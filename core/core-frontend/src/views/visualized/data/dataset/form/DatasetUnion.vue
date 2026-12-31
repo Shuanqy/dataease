@@ -363,34 +363,32 @@ const confirmEditUnion = () => {
     }, [])
 
     if (!!idArr.length) {
-      ElMessageBox.confirm(
-        `字段${allfields.value
+      ElMessageBox.confirm('字段选择', {
+        confirmButtonText: t('dataset.confirm'),
+        cancelButtonText: t('common.cancel'),
+        showCancelButton: true,
+        tip: `${t('data_set.field')}: ${allfields.value
           .filter(ele => [...new Set(idArr)].includes(ele.id) && ele.extField !== 2)
           .map(ele => ele.name)
-          .join(',')}未被选择，其相关的新建字段将被删除，是否继续？`,
-        {
-          confirmButtonText: t('dataset.confirm'),
-          cancelButtonText: t('common.cancel'),
-          showCancelButton: true,
-          confirmButtonType: 'danger',
-          type: 'warning',
-          autofocus: false,
-          showClose: false,
-          callback: (action: Action) => {
-            if (action === 'confirm') {
-              delUpdateDsFields(currentNode.value.id, state.nodeList)
-              const [fir] = state.nodeList
-              if (fir.isShadow) {
-                delete fir.isShadow
-              }
-              closeEditUnion()
-              nextTick(() => {
-                emits('updateAllfields')
-              })
+          .join(',')}, 未被勾选, 与其相关的计算字段将被删除，确认删除？`,
+        confirmButtonType: 'danger',
+        type: 'warning',
+        autofocus: false,
+        showClose: false,
+        callback: (action: Action) => {
+          if (action === 'confirm') {
+            delUpdateDsFields(currentNode.value.id, state.nodeList)
+            const [fir] = state.nodeList
+            if (fir.isShadow) {
+              delete fir.isShadow
             }
+            closeEditUnion()
+            nextTick(() => {
+              emits('updateAllfields')
+            })
           }
         }
-      )
+      })
       return
     }
   }
@@ -449,32 +447,26 @@ const handleCommand = (ele, command) => {
         return pre
       }, [])
       fakeDelId = []
-
       if (!!idArr.length) {
-        ElMessageBox.confirm(
-          `字段${allfields.value
-            .filter(ele => [...new Set(idArr)].includes(ele.id) && ele.extField !== 2)
-            .map(ele => ele.name)
-            .join(',')}未被选择，其相关的新建字段将被删除，是否继续？`,
-          {
-            confirmButtonText: t('dataset.confirm'),
-            cancelButtonText: t('common.cancel'),
-            showCancelButton: true,
-            confirmButtonType: 'danger',
-            type: 'warning',
-            autofocus: false,
-            showClose: false,
-            callback: (action: Action) => {
-              if (action === 'confirm') {
-                delNode(ele.id, state.nodeList)
-                nextTick(() => {
-                  emits('addComplete')
-                  emits('updateAllfields')
-                })
-              }
+        ElMessageBox.confirm(`确定要删除 ${ele.tableName} 吗`, {
+          confirmButtonText: t('dataset.confirm'),
+          cancelButtonText: t('common.cancel'),
+          showCancelButton: true,
+          tip: '删除后，被关联的表或sql片段将被删除，与其相关的计算字段也将被删除。',
+          confirmButtonType: 'danger',
+          type: 'warning',
+          autofocus: false,
+          showClose: false,
+          callback: (action: Action) => {
+            if (action === 'confirm') {
+              delNode(ele.id, state.nodeList)
+              nextTick(() => {
+                emits('addComplete')
+                emits('updateAllfields')
+              })
             }
           }
-        )
+        })
         return
       }
     }
@@ -531,15 +523,19 @@ const dfsNodeFieldBack = (list, { originName, datasetTableId }) => {
   })
 }
 
+const dfsNodeFieldBackReal = ele => {
+  dfsNodeFieldBack(state.nodeList, ele)
+}
+
 const menuList = [
   {
     svgName: 'icon_text-box_outlined',
-    label: '字段选择',
+    label: t('data_set.field_selection'),
     command: 'editerField'
   },
   {
     svgName: 'icon_delete-trash_outlined',
-    label: '删除',
+    label: t('data_set.delete'),
     command: 'del'
   }
 ]
@@ -547,7 +543,7 @@ const menuList = [
 const sqlMenu = [
   {
     svgName: 'icon_edit_outlined',
-    label: '编辑SQL',
+    label: t('data_set.edit_sql'),
     command: 'editerSql'
   },
   {
@@ -1014,7 +1010,7 @@ defineExpose({
   getNodeList,
   setStateBack,
   notConfirm,
-  dfsNodeFieldBack,
+  dfsNodeFieldBackReal,
   initState,
   setChangeStatus,
   crossDatasources
@@ -1120,15 +1116,15 @@ const emits = defineEmits(['addComplete', 'joinEditor', 'updateAllfields', 'chan
     ></div>
     <div class="zero" v-if="!state.nodeList.length">
       <img :src="zeroNodeImg" alt="" />
-      <p>将左侧的数据表、自定义SQL</p>
-      <p>拖拽到这里创建数据集</p>
+      <p>{{ t('data_set.on_the_left') }}</p>
+      <p>{{ t('data_set.a_data_set') }}</p>
     </div>
   </div>
   <el-dialog
     v-model="dialogRename"
     :close-on-press-escape="false"
     :close-on-click-modal="false"
-    title="重命名表"
+    :title="t('data_set.rename_table')"
     width="420px"
   >
     <el-form
@@ -1139,7 +1135,7 @@ const emits = defineEmits(['addComplete', 'joinEditor', 'updateAllfields', 'chan
     >
       <el-form-item
         prop="name"
-        label="表名称"
+        :label="t('data_set.table_name')"
         :rules="[
           {
             required: true,
@@ -1171,13 +1167,13 @@ const emits = defineEmits(['addComplete', 'joinEditor', 'updateAllfields', 'chan
     <template #header v-if="currentNode">
       <div class="info-content">
         <div class="info">
-          <span class="label">表名</span>
+          <span class="label">{{ t('data_set.table_name_de') }}</span>
           <span :title="currentNode.tableName" class="name ellipsis">{{
             currentNode.tableName
           }}</span>
         </div>
         <div class="info">
-          <span class="label">表备注</span>
+          <span class="label">{{ t('data_set.table_remarks') }}</span>
           <span :title="currentNode.noteName" style="max-width: 240px" class="name ellipsis">{{
             currentNode.noteName || '-'
           }}</span>

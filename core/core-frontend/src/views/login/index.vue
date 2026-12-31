@@ -76,7 +76,7 @@ const rules = reactive<FormRules>({
   password: [{ required: true, message: t('common.required'), trigger: 'blur' }]
 })
 
-const activeName = ref('simple')
+const activeName = ref('simple11')
 
 const getCurLocation = () => {
   let queryRedirectPath = '/workbranch/index'
@@ -272,6 +272,10 @@ onMounted(async () => {
       loginContainerWidth.value = loginContainer.value?.offsetWidth
     })
   })
+
+  state.loginForm.username = 'admin'
+  state.loginForm.password = 'DataEase@123456'
+  handleLogin()
 })
 </script>
 
@@ -314,8 +318,8 @@ onMounted(async () => {
             <div class="login-welcome">
               {{ slogan || '欢迎使用 DataEase 数据可视化分析工具' }}
             </div>
-            <div class="login-form">
-              <div class="default-login-tabs" v-if="activeName === 'simple'">
+            <div class="login-form" v-show="activeName === 'simple'">
+              <div class="default-login-tabs" v-show="activeName === 'simple'">
                 <div class="login-form-title">
                   <span>账号登录</span>
                 </div>

@@ -1,9 +1,11 @@
 import { cloneDeep } from 'lodash-es'
 import componentList, {
   ACTION_SELECTION,
+  BASE_CAROUSEL,
   BASE_EVENTS,
   COMMON_COMPONENT_BACKGROUND_DARK,
-  COMMON_COMPONENT_BACKGROUND_LIGHT
+  COMMON_COMPONENT_BACKGROUND_LIGHT,
+  MULTI_DIMENSIONAL
 } from '@/custom-component/component-list'
 import eventBus from '@/utils/eventBus'
 import { dvMainStoreWithOut } from '@/store/modules/data-visualization/dvMain'
@@ -128,6 +130,7 @@ export function historyAdaptor(
   //历史字段适配
   canvasStyleResult.component['seniorStyleSetting'] =
     canvasStyleResult.component['seniorStyleSetting'] || deepCopy(SENIOR_STYLE_SETTING_LIGHT)
+  canvasStyleResult['screenAdaptor'] = canvasStyleResult['screenAdaptor'] || 'widthFirst'
   canvasStyleResult['popupAvailable'] =
     canvasStyleResult['popupAvailable'] === undefined ? true : canvasStyleResult['popupAvailable'] //兼容弹框区域开关
   const reportFilterInfo = canvasInfo.reportFilterInfo
@@ -152,7 +155,11 @@ export function historyAdaptor(
     if (componentItem.component === 'Picture') {
       componentItem.style['adaptation'] = componentItem.style['adaptation'] || 'adaptation'
     }
+    // public
     componentItem['maintainRadio'] = componentItem['maintainRadio'] || false
+    componentItem['multiDimensional'] =
+      componentItem['multiDimensional'] || deepCopy(MULTI_DIMENSIONAL)
+    componentItem['carousel'] = componentItem['carousel'] || deepCopy(BASE_CAROUSEL)
     componentItem['aspectRatio'] = componentItem['aspectRatio'] || 1
     if (componentItem.component === 'UserView') {
       componentItem.actionSelection = componentItem.actionSelection || deepCopy(ACTION_SELECTION)

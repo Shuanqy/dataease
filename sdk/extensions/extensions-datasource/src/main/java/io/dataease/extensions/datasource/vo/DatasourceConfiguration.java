@@ -24,6 +24,10 @@ public class DatasourceConfiguration extends Configuration {
         pg("pg", "PostgreSQL", "OLTP", "\"", "\""),
         redshift("redshift", "AWS Redshift", "OLTP", "\"", "\""),
         db2("db2", "Db2", "OLTP", "", ""),
+        dm("dm", "DM", "OLTP", "", ""),
+        kingbase("kingbase", "kingbaseES", "OLTP", "", ""),
+        kingbaseMPP("kingbaseMPP", "kingbaseMPP", "OLTP", "", ""),
+
         ck("ck", "Clickhouse", "OLAP", "`", "`"),
         h2("h2", "H2", "OLAP", "\"", "\""),
         sqlServer("sqlServer", "Sqlserver", "DL", "[", "]"),
